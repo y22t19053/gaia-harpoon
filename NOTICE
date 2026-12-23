@@ -1,0 +1,17 @@
+gaia-harpoon — Serverless Zero-503 Gaia DR4 Parquet Streamer & Multi-Star Discovery Engine
+Copyright (C) 2026 Jason Yao (Independent Researcher, @y22t19053, jason.yao@users.noreply.github.com)
+
+1. Software Engine License (SPDX-License-Identifier: AGPL-3.0-only):
+   All software source code, HTTP-Range Parquet streaming modules, HEALPix shard routers,
+   multi-period Box-Least-Squares solvers, sub-arcsecond neighbor de-blenders, CLI tools,
+   and web/network interfaces in this repository are licensed strictly under the GNU Affero
+   General Public License v3.0 only (see LICENSE). Any party deploying a modified or
+   unmodified version over a network or SaaS wrapper must make the complete corresponding
+   source code freely available under AGPL-3.0-only.
+
+2. Discovery Catalog & Verification Cards License (CC BY 4.0):
+   The reconciled Gaia DR4 first-light discovery tables, VSX submission dossiers, and
+   zero-EXIF four-panel verification cards under benchmarks/ are licensed under Creative
+   Commons Attribution 4.0 International (CC BY 4.0). Academic, observatory, and citizen-science
+   reuse is welcomed with attribution to Jason Yao (gaia-harpoon v1.0.0, 2026) and acknowledgement
+   of the European Space Agency (ESA) Gaia Mission Data Release 4.

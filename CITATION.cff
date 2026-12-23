@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use gaia-harpoon or its Gaia DR4 multi-star and variable discovery catalog in your research, please cite it as below."
+title: "gaia-harpoon: Serverless Zero-503 Gaia DR4 Parquet Streamer, Sub-Arcsecond De-Blender & Multi-Star Discovery Engine"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: "AGPL-3.0-only"
+repository-code: "https://github.com/y22t19053/gaia-harpoon"
+authors:
+  - family-names: "Yao"
+    given-names: "Jason"
+    alias: "y22t19053"
+keywords:
+  - "Gaia DR4"
+  - "eclipsing binaries"
+  - "quadruple stars"
+  - "compact companions"
+  - "Apache Parquet"
+  - "HTTP Range streaming"
+  - "time-domain astronomy"

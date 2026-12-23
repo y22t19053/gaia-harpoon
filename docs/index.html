@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>gaia-harpoon v1.0.0 — Gaia DR4 First-Light Discovery Bench</title>
+<style>
+  body { background:#0b101b; color:#e2e8f0; font-family:system-ui,-apple-system,sans-serif; margin:24px; }
+  h1 { font-size:1.35rem; color:#f8fafc; margin-bottom:6px; }
+  .sub { color:#94a3b8; font-size:0.9rem; margin-bottom:18px; }
+  .controls { display:flex; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  select, input { background:#131c2e; color:#f1f5f9; border:1px solid #334155; padding:6px 10px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:0.86rem; background:#111827; }
+  th, td { padding:8px 10px; border-bottom:1px solid #1f2937; text-align:left; }
+  th { background:#1e293b; color:#f8fafc; cursor:pointer; }
+  tr:hover { background:#172554; }
+  .badge { padding:2px 7px; border-radius:4px; font-weight:600; font-size:0.78rem; }
+  .quad { background:#064e3b; color:#6ee7b7; }
+  .comp { background:#3b0764; color:#d8b4fe; }
+  .ecl { background:#1e3a8a; color:#93c5fd; }
+  .preview { margin-top:18px; background:#111827; padding:14px; border:1px solid #1e293b; }
+  .preview img { max-width:100%; height:auto; display:block; margin-top:8px; }
+</style>
+</head>
+<body>
+<h1>gaia-harpoon v1.0.0 — ESA Gaia DR4 First-Light Verified Discovery Bench</h1>
+<div class="sub">Zero-503 4MB-Range Parquet Streamer | Sub-Arcsecond GaiaSourceEnvironment De-Blender | 4-Catalog Anti-Rediscovery Gate | Author: Jason Yao (@y22t19053)</div>
+<div class="controls">
+  <select id="catFilter"><option value="ALL">All Categories</option><option value="QUAD_2P2">2+2 Doubly Eclipsing Quadruples</option><option value="COMPACT_ELLIPSOIDAL">Uncatalogued Compact-Companion Candidates</option><option value="NEW_DEEP_EB">Uncatalogued High-SNR Eclipsing / Multi-Orbit Systems</option></select>
+  <input id="qSearch" type="text" placeholder="Filter by Gaia DR4 source_id or coordinates...">
+</div>
+<table id="discTable">
+  <thead>
+    <tr>
+      <th>ID</th><th>Gaia DR4 source_id</th><th>Category</th><th>ICRS (RA, Dec)</th>
+      <th>G [mag]</th><th>P_A [d]</th><th>P_B [d]</th><th>Depth A / B [mag]</th>
+      <th>SNR A / B</th><th>De-Blend Verdict</th><th>4-Catalog Gate</th><th>Card</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<div class="preview" id="cardBox" style="display:none;">
+  <strong id="cardTitle">Verification Card</strong>
+  <img id="cardImg" src="" alt="Zero-EXIF Verification Card">
+</div>
+<script>
+const DATA = [{"harpoon_id": "GH-DR4-01", "source_id": 3340027531584629248, "discovery_category": "QUAD_2P2", "ra_deg": 86.2373251, "dec_deg": 11.3455615, "median_g_mag": 15.465, "n_g_clean": 81, "baseline_days": 1851.956, "period_a_days": 2.6613689, "t0_a_btjd": 2587.525, "depth_a_mag": 0.5456, "snr_a": 54.15, "period_b_days": 27.3821409, "t0_b_btjd": 1742.98445, "depth_b_mag": 0.0454, "snr_b": 8.55, "snr_b_jackknife": 7.45, "n_in_eclipse_b": 6, "n_cycles_b": 4, "bp_depth_b_mag": 0.0442, "rp_depth_b_mag": 0.0389, "period_ratio_pa_over_pb": 0.097194, "mod_min_mass_ratio": 0.0, "mod_min_mass_ratio_3sigma": 0.0, "ruwe": 0.994, "blended_flag": 0, "n_subarcsec_env_companions": 0, "n_wide_5arcsec_neighbors": 0, "max_possible_blend_depth_mag": 0.0, "deblend_verdict": "CLEAN_ISOLATED", "vsx_unregistered": false, "vizier_variable_unregistered": false, "vizier_quadruple_unregistered": true, "gaia_dr3_variable_unregistered": true, "simbad_status": "UNREGISTERED_CLASSICAL_MIRROR", "ztf_epoch_rows": -1, "four_catalog_gate": "NEW 2+2 QUADRUPLE (0 Kostov/Zasche QuadCat)", "card_rel_path": "cards/gaia_dr4_3340027531584629248_quad_2p2.png"}, {"harpoon_id": "GH-DR4-02", "source_id": 6033383728926411648, "discovery_category": "COMPACT_ELLIPSOIDAL", "ra_deg": 255.3674529, "dec_deg": -27.1339743, "median_g_mag": 15.4456, "n_g_clean": 77, "baseline_days": 1857.269, "period_a_days": 21.1572754, "t0_a_btjd": 2303.08865, "depth_a_mag": 0.2443, "snr_a": 327.61, "period_b_days": 0.0, "t0_b_btjd": 0.0, "depth_b_mag": 0.0, "snr_b": 0.0, "snr_b_jackknife": 0.0, "n_in_eclipse_b": 0, "n_cycles_b": 0, "bp_depth_b_mag": 0.0, "rp_depth_b_mag": 0.0, "period_ratio_pa_over_pb": 0.0, "mod_min_mass_ratio": 3.401, "mod_min_mass_ratio_3sigma": 1.1271, "ruwe": 1.013, "blended_flag": 0, "n_subarcsec_env_companions": 0, "n_wide_5arcsec_neighbors": 4, "max_possible_blend_depth_mag": 0.01904, "deblend_verdict": "DEBLENDED_SAFE_BY_FLUX_BUDGET", "vsx_unregistered": true, "vizier_variable_unregistered": true, "vizier_quadruple_unregistered": true, "gaia_dr3_variable_unregistered": true, "simbad_status": "UNREGISTERED_CLASSICAL_MIRROR", "ztf_epoch_rows": 801, "four_catalog_gate": "4-CAT VIRGIN (0 VSX / 0 VizieR / 0 DR3 / 0 SIMBAD)", "card_rel_path": "cards/gaia_dr4_6033383728926411648_compact_ellipsoidal.png"}, {"harpoon_id": "GH-DR4-03", "source_id": 4322674031257647744, "discovery_category": "NSS_ECLIPSING_TRIPLE", "ra_deg": 290.7151304, "dec_deg": 17.0286077, "median_g_mag": 10.7963, "n_g_clean": 94, "baseline_days": 1895.131, "period_a_days": 3.7794103, "t0_a_btjd": 2793.45222, "depth_a_mag": 0.0585, "snr_a": 113.32, "period_b_days": 3.7794, "t0_b_btjd": 0.0, "depth_b_mag": 0.0, "snr_b": 0.0, "snr_b_jackknife": 0.0, "n_in_eclipse_b": 0, "n_cycles_b": 0, "bp_depth_b_mag": 0.0, "rp_depth_b_mag": 0.0, "period_ratio_pa_over_pb": 0.0, "mod_min_mass_ratio": 0.0, "mod_min_mass_ratio_3sigma": 0.0, "ruwe": 1.0, "blended_flag": 0, "n_subarcsec_env_companions": 0, "n_wide_5arcsec_neighbors": 0, "max_possible_blend_depth_mag": 0.0, "deblend_verdict": "CLEAN_ISOLATED", "vsx_unregistered": true, "vizier_variable_unregistered": true, "vizier_quadruple_unregistered": true, "gaia_dr3_variable_unregistered": true, "simbad_status": "UNREGISTERED_CLASSICAL_MIRROR", "ztf_epoch_rows": 0, "four_catalog_gate": "4-CAT VIRGIN (0 VSX / 0 VizieR / 0 DR3 / 0 SIMBAD)", "card_rel_path": "cards/gaia_dr4_4322674031257647744_nss_eclipsing_triple.png"}, {"harpoon_id": "GH-DR4-04", "source_id": 2644025989617277952, "discovery_category": "NEW_DEEP_EB", "ra_deg": 350.7056271, "dec_deg": -0.7844891, "median_g_mag": 15.6861, "n_g_clean": 72, "baseline_days": 1929.067, "period_a_days": 4.0620337, "t0_a_btjd": 3008.87897, "depth_a_mag": 0.5869, "snr_a": 338.84, "period_b_days": 0.0, "t0_b_btjd": 0.0, "depth_b_mag": 0.0, "snr_b": 0.0, "snr_b_jackknife": 0.0, "n_in_eclipse_b": 0, "n_cycles_b": 0, "bp_depth_b_mag": 0.0, "rp_depth_b_mag": 0.0, "period_ratio_pa_over_pb": 0.0, "mod_min_mass_ratio": 0.0, "mod_min_mass_ratio_3sigma": 0.0, "ruwe": 1.056, "blended_flag": 0, "n_subarcsec_env_companions": 0, "n_wide_5arcsec_neighbors": 0, "max_possible_blend_depth_mag": 0.0, "deblend_verdict": "CLEAN_ISOLATED", "vsx_unregistered": true, "vizier_variable_unregistered": true, "vizier_quadruple_unregistered": true, "gaia_dr3_variable_unregistered": true, "simbad_status": "UNREGISTERED_CLASSICAL_MIRROR", "ztf_epoch_rows": -1, "four_catalog_gate": "4-CAT VIRGIN (0 VSX / 0 VizieR / 0 DR3 / 0 SIMBAD)", "card_rel_path": "cards/gaia_dr4_2644025989617277952_new_deep_eb.png"}, {"harpoon_id": "GH-DR4-05", "source_id": 4905474876830204928, "discovery_category": "NEW_DEEP_EB", "ra_deg": 8.5310112, "dec_deg": -59.3685048, "median_g_mag": 15.36981725692749, "n_g_clean": 100, "baseline_days": 1940.6101211450298, "period_a_days": 18.5320311348759, "t0_a_btjd": 2662.5943236490193, "depth_a_mag": 0.38287487904337425, "snr_a": 171.06348960635802, "period_b_days": 0.0, "t0_b_btjd": 0.0, "depth_b_mag": 0.0, "snr_b": 0.0, "snr_b_jackknife": 0.0, "n_in_eclipse_b": 0, "n_cycles_b": 0, "bp_depth_b_mag": 0.0, "rp_depth_b_mag": 0.0, "period_ratio_pa_over_pb": 0.0, "mod_min_mass_ratio": 0.0, "mod_min_mass_ratio_3sigma": 0.0, "ruwe": 1.012, "blended_flag": 0, "n_subarcsec_env_companions": 0, "n_wide_5arcsec_neighbors": 0, "max_possible_blend_depth_mag": 0.0, "deblend_verdict": "CLEAN_ISOLATED", "vsx_unregistered": true, "vizier_variable_unregistered": true, "vizier_quadruple_unregistered": true, "gaia_dr3_variable_unregistered": true, "simbad_status": "UNREGISTERED_CLASSICAL_MIRROR", "ztf_epoch_rows": 0, "four_catalog_gate": "4-CAT VIRGIN (0 VSX / 0 VizieR / 0 DR3 / 0 SIMBAD)", "card_rel_path": "cards/gaia_dr4_4905474876830204928_new_deep_eb.png"}, {"harpoon_id": "GH-DR4-06", "source_id": 3140671406157929856, "discovery_category": "NEW_DEEP_EB", "ra_deg": 108.4564793, "dec_deg": 5.5374611, "median_g_mag": 15.3152, "n_g_clean": 76, "baseline_days": 1897.066, "period_a_days": 4.3174243, "t0_a_btjd": 3245.14366, "depth_a_mag": 0.5959, "snr_a": 109.35, "period_b_days": 0.0, "t0_b_btjd": 0.0, "depth_b_mag": 0.0, "snr_b": 0.0, "snr_b_jackknife": 0.0, "n_in_eclipse_b": 0, "n_cycles_b": 0, "bp_depth_b_mag": 0.0, "rp_depth_b_mag": 0.0, "period_ratio_pa_over_pb": 0.0, "mod_min_mass_ratio": 0.0, "mod_min_mass_ratio_3sigma": 0.0, "ruwe": 1.013, "blended_flag": 0, "n_subarcsec_env_companions": 0, "n_wide_5arcsec_neighbors": 0, "max_possible_blend_depth_mag": 0.0, "deblend_verdict": "CLEAN_ISOLATED", "vsx_unregistered": true, "vizier_variable_unregistered": true, "vizier_quadruple_unregistered": true, "gaia_dr3_variable_unregistered": true, "simbad_status": "UNREGISTERED_CLASSICAL_MIRROR", "ztf_epoch_rows": -1, "four_catalog_gate": "4-CAT VIRGIN (0 VSX / 0 VizieR / 0 DR3 / 0 SIMBAD)", "card_rel_path": "cards/gaia_dr4_3140671406157929856_new_deep_eb.png"}, {"harpoon_id": "GH-DR4-07", "source_id": 4658054347923580416, "discovery_category": "NEW_DEEP_EB", "ra_deg": 82.5257876, "dec_deg": -69.2056864, "median_g_mag": 16.1923, "n_g_clean": 71, "baseline_days": 1956.679, "period_a_days": 5.9604168, "t0_a_btjd": 2778.20521, "depth_a_mag": 0.5009, "snr_a": 79.2, "period_b_days": 0.0, "t0_b_btjd": 0.0, "depth_b_mag": 0.0, "snr_b": 0.0, "snr_b_jackknife": 0.0, "n_in_eclipse_b": 0, "n_cycles_b": 0, "bp_depth_b_mag": 0.0, "rp_depth_b_mag": 0.0, "period_ratio_pa_over_pb": 0.0, "mod_min_mass_ratio": 0.0, "mod_min_mass_ratio_3sigma": 0.0, "ruwe": 1.051, "blended_flag": 0, "n_subarcsec_env_companions": 0, "n_wide_5arcsec_neighbors": 1, "max_possible_blend_depth_mag": 0.00799, "deblend_verdict": "DEBLENDED_SAFE_BY_FLUX_BUDGET", "vsx_unregistered": true, "vizier_variable_unregistered": true, "vizier_quadruple_unregistered": true, "gaia_dr3_variable_unregistered": true, "simbad_status": "UNREGISTERED_CLASSICAL_MIRROR", "ztf_epoch_rows": 0, "four_catalog_gate": "4-CAT VIRGIN (0 VSX / 0 VizieR / 0 DR3 / 0 SIMBAD)", "card_rel_path": "cards/gaia_dr4_4658054347923580416_new_deep_eb.png"}];
+const tbody = document.querySelector("#discTable tbody");
+function badgeClass(cat) {
+  if (cat.includes("QUAD")) return "badge quad";
+  if (cat.includes("COMPACT")) return "badge comp";
+  return "badge ecl";
+}
+function render() {
+  const cf = document.getElementById("catFilter").value;
+  const q = document.getElementById("qSearch").value.trim().toLowerCase();
+  tbody.innerHTML = "";
+  DATA.forEach((r, idx) => {
+    if (cf !== "ALL" && r.discovery_category !== cf) return;
+    const hay = `${r.source_id} ${r.ra_deg} ${r.dec_deg} ${r.discovery_category}`.toLowerCase();
+    if (q && !hay.includes(q)) return;
+    const tr = document.createElement("tr");
+    const pb = r.period_b_days > 0 ? Number(r.period_b_days).toFixed(6) : "-";
+    const db = r.depth_b_mag > 0 ? `${Number(r.depth_a_mag).toFixed(3)} / ${Number(r.depth_b_mag).toFixed(3)}` : `${Number(r.depth_a_mag).toFixed(3)} / -`;
+    const sb = r.snr_b > 0 ? `${Number(r.snr_a).toFixed(1)} / ${Number(r.snr_b).toFixed(1)}` : `${Number(r.snr_a).toFixed(1)} / -`;
+    tr.innerHTML = `<td>GH-${String(idx+1).padStart(2,'0')}</td><td><code>${r.source_id}</code></td>
+      <td><span class="${badgeClass(r.discovery_category)}">${r.discovery_category}</span></td>
+      <td>${Number(r.ra_deg).toFixed(5)}, ${Number(r.dec_deg).toFixed(5)}</td>
+      <td>${Number(r.median_g_mag).toFixed(3)}</td><td>${Number(r.period_a_days).toFixed(6)}</td>
+      <td>${pb}</td><td>${db}</td><td>${sb}</td><td>${r.deblend_verdict}</td>
+      <td>${r.four_catalog_gate}</td>
+      <td><a href="#" style="color:#38bdf8" data-card="${r.card_rel_path}" data-sid="${r.source_id}">Inspect Card</a></td>`;
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll("a[data-card]").forEach(a => {
+    a.addEventListener("click", ev => {
+      ev.preventDefault();
+      document.getElementById("cardBox").style.display = "block";
+      document.getElementById("cardTitle").textContent = "Gaia DR4 " + a.dataset.sid + " — Zero-EXIF 4-Panel Verification Card";
+      document.getElementById("cardImg").src = a.dataset.card;
+    });
+  });
+}
+document.getElementById("catFilter").addEventListener("change", render);
+document.getElementById("qSearch").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

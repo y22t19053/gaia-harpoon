@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gaia-harpoon"
+version = "1.0.0"
+description = "Serverless Zero-503 ESA Gaia DR4 4MB-Range Parquet Streamer, Sub-Arcsecond Neighbor De-Blender, and 2+2 Quadruple / Compact-Companion Discovery Engine"
+readme = "README.md"
+license = {text = "AGPL-3.0-only"}
+requires-python = ">=3.10"
+authors = [{name = "Jason Yao", email = "jason.yao@users.noreply.github.com"}]
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "pandas>=2.0.0",
+    "pyarrow>=14.0.0",
+    "matplotlib>=3.7.0",
+    "Pillow>=10.0.0",
+    "requests>=2.28.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/y22t19053/gaia-harpoon"
+Repository = "https://github.com/y22t19053/gaia-harpoon"
+
+[project.scripts]
+gaia-harpoon = "gaia_harpoon.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gaia_harpoon*"]

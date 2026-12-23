@@ -1,0 +1,21 @@
+{
+  "total_elapsed_sec": 565.45,
+  "bls_32core_elapsed_sec": 88.68,
+  "cpu_workers": 32,
+  "vcc_shards_scanned": 1258,
+  "vcc_rows_scanned": 6224,
+  "veb_shards_scanned": 167,
+  "veb_rows_scanned": 475913,
+  "nss_shards_scanned": 493,
+  "nss_rows_scanned": 5359,
+  "epoch_photometry_stars_analyzed": 163,
+  "total_parquet_bytes_streamed": 655516577,
+  "raw_quadruple_bls_hits": 1,
+  "verified_showcase_count": 7,
+  "category_breakdown": {
+    "QUAD_2P2": 1,
+    "NSS_ECLIPSING_TRIPLE": 1,
+    "COMPACT_ELLIPSOIDAL": 1,
+    "NEW_DEEP_EB": 4
+  }
+}
